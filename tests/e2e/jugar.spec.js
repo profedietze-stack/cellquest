@@ -89,6 +89,7 @@ test.describe('jugar minijuegos desde cero', () => {
   });
 
   test('dificil: una organela con completar de respuesta libre se puede terminar', async ({ page }) => {
+    test.setTimeout(400_000); // son muchos puzzles: en WebKit emulado pasa los 2 minutos
     await entrarPartidaNueva(page, { dificultad: 'hard' });
     await desbloquearCelulas(page);
     await elegirCelula(page, 'prokaryote');

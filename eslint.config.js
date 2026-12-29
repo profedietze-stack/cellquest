@@ -77,7 +77,7 @@ module.exports = [
     },
   },
   {
-    files: ['tests/**/*.js', 'playwright.config.js', 'vitest.config.js', 'eslint.config.js'],
+    files: ['tests/**/*.js', 'playwright*.config.js', 'vitest.config.js', 'eslint.config.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

@@ -114,6 +114,7 @@ test.describe('sin internet', () => {
       await page.fill('#playerNameInput', 'Anabella');
       await page.click('text=Comenzar ✓');
       await expect(page.locator('#gameScreen')).toBeVisible();
+      if (await page.locator('#drawerFab').isVisible()) await page.click('#drawerFab');
       await page.locator('#levelGrid .level-card:not(.lc-locked)').click();
       await page.locator('#cellSvg [data-org-id="nucleus"]').first().dispatchEvent('click');
       await page.locator('.org-intro-btn').click();
