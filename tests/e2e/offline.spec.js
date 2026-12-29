@@ -8,7 +8,7 @@
 //    contesta: si sigue vivo la pagina carga igual y no se probo nada.
 //  - El servidor se mata al terminar, pase lo que pase.
 //
-// Usa su propio servidor (tests/servidor.py en otro puerto) para poder apagarlo sin tirar
+// Usa su propio servidor (tests/servidor.js en otro puerto) para poder apagarlo sin tirar
 // abajo al de la suite, que comparten los demas tests en paralelo.
 const { test, expect } = require('@playwright/test');
 const { spawn, spawnSync } = require('child_process');
@@ -36,7 +36,7 @@ async function esperarServidor(tiene) {
   throw new Error(`el puerto ${PUERTO} no quedo ${tiene ? 'escuchando' : 'libre'}`);
 }
 
-// `py` lanza python como proceso hijo: en Windows hay que matar el arbol entero.
+// En Windows hay que matar el arbol entero.
 function matar(proc) {
   if (!proc || proc.killed) return;
   if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(proc.pid), '/T', '/F']);
@@ -51,8 +51,7 @@ test.describe('sin internet', () => {
     // Un servidor de otra sesion en el mismo puerto invalidaria la medicion.
     expect(await puertoOcupado(), `el puerto ${PUERTO} ya estaba ocupado: hay otro servidor vivo`).toBe(false);
 
-    const py = process.platform === 'win32' ? 'py' : 'python3';
-    const servidor = spawn(py, ['tests/servidor.py', String(PUERTO)], { cwd: RAIZ, stdio: 'ignore' });
+    const servidor = spawn(process.execPath, ['tests/servidor.js', String(PUERTO)], { cwd: RAIZ, stdio: 'ignore' });
     const v = vigilar(page, testInfo, { ignorarPedidosCaidos: true });
     try {
       await esperarServidor(true);
