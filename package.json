@@ -9,6 +9,7 @@
     "test:all": "npm run test && npm run test:e2e",
     "lint": "eslint .",
     "verificar": "npm run lint && npm run test && npm run test:e2e",
+    "e2e:moviles": "playwright test -c playwright.moviles.config.js",
     "sellar": "node tests/integrity/sello.js --escribir"
   },
   "devDependencies": {

@@ -79,6 +79,6 @@ describe('lo que el service worker guarda para el modo offline', () => {
     // v33: tanda 2 (incluye glicoforina C: la proteina es de P. falciparum).
     // v34: tanda 3 (MFA: la pregunta ahora pregunta el efecto; cohesion-tension sin el dato de -13 MPa).
     // v35: tanda 4 (T-linfocito, musculo, xilema) + tope del test de sesgo de tamano en 36 %.
-    expect(sw).toMatch(/const CACHE = 'cellquest-v35'/);
+    expect(sw).toMatch(/const CACHE = 'cellquest-v37'/);
   });
 });

@@ -64,6 +64,7 @@ test.describe('recorrer las celulas', () => {
     await expect(page.locator('#levelGrid .level-card')).toHaveCount(CELULAS.length);
     // Solo la animal arranca desbloqueada.
     await expect(page.locator('#levelGrid .level-card.lc-locked')).toHaveCount(CELULAS.length - 1);
+    if (await page.locator('#drawerFab').isVisible()) await page.click('#drawerFab');
     await page.locator('#levelGrid .level-card:not(.lc-locked)').click();
     await expect(page.locator('#cellSvg [data-org-id]').first()).toBeAttached();
     expect(await page.evaluate(() => GS.currentLevel)).toBe('animal');

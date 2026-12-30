@@ -164,6 +164,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh
 /* ── Panel lateral colapso (desktop) ── */
 .info-panel{transition:flex-basis .28s ease, opacity .2s ease}
 .info-panel.panel-collapsed{flex:0 0 0 !important;min-width:0 !important;overflow:hidden;opacity:0;border-left:none;pointer-events:none}
+.game-body.info-collapsed .cell-panel{flex-basis:100%}
 
 /* ── Botón toggle ‹/› ── */
 #panelToggleBtn{
@@ -264,7 +265,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh
 .gh-stats{flex-shrink:1;min-width:0;overflow:hidden}
 /* Elementos opcionales: se ocultan progresivamente */
 @media(max-width:960px){
-  .gh-level{display:none}
+  .gh-level,.gh-logo{display:none}
   .progress-wrap{min-width:120px}
 }
 @media(max-width:780px){
